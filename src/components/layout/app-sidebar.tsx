@@ -18,6 +18,8 @@ import {
   Settings,
   CircleUser,
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -27,6 +29,14 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const supabase = createClient();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push('/login');
+  };
+
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
@@ -80,10 +90,10 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={{ children: "Profile", side: "right", align: "center" }}>
+             <SidebarMenuButton onClick={handleLogout} asChild tooltip={{ children: "Logout", side: "right", align: "center" }}>
               <Link href="#">
                 <CircleUser />
-                <span>John Doe</span>
+                <span>Logout</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
