@@ -31,9 +31,7 @@ export function AppHeader() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>New Product</DropdownMenuItem>
-            <DropdownMenuItem>New Sales Order</DropdownMenuItem>
-            <DropdownMenuItem>New Purchase Order</DropdownMenuItem>
+            <DropdownMenuItem>New Invoice</DropdownMenuItem>
             <DropdownMenuItem>New Customer</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

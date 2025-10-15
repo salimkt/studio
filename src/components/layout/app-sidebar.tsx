@@ -13,11 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
-  Package,
-  ShoppingCart,
-  DollarSign,
-  Warehouse,
-  Lightbulb,
+  FileText,
   Users,
   Settings,
   CircleUser,
@@ -25,12 +21,8 @@ import {
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/products", label: "Products", icon: Package },
-  { href: "/purchases", label: "Purchases", icon: ShoppingCart },
-  { href: "/sales", label: "Sales", icon: DollarSign },
-  { href: "/stock", label: "Stock", icon: Warehouse },
-  { href: "/reorder-suggestions", label: "Reorder AI", icon: Lightbulb },
-  { href: "/users", label: "Users & Roles", icon: Users },
+  { href: "/invoices", label: "Invoices", icon: FileText },
+  { href: "/customers", label: "Customers", icon: Users },
 ];
 
 export function AppSidebar() {
@@ -56,7 +48,7 @@ export function AppSidebar() {
               <path d="m3.3 7 8.7 5 8.7-5" />
               <path d="M12 22V12" />
             </svg>
-          <span className="font-bold text-xl group-data-[collapsible=icon]:hidden">Invenzo</span>
+          <span className="font-bold text-xl group-data-[collapsible=icon]:hidden">Billify</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
